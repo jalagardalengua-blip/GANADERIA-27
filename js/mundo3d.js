@@ -312,7 +312,6 @@ function tareas(){const c=campo(),L=[];
  for(const o of S.offers.filter(o=>o.st==='nueva')){const mk=c.filter(a=>a.mark===o.id);if(!mk.length)continue;const en=mk.filter(a=>a.encd).length;L.push({t:`${o.feria}: apartados ${mk.length}/${o.n}, encerrados ${en}/${o.n}`,d:en===o.n&&mk.length===o.n})}
  if(S.offers.some(o=>o.st==='nueva')&&!c.some(a=>a.mark))L.push({t:'Apartar toros para las ofertas de las empresas',d:false});
  if(mej('placita')){const n=c.filter(a=>a.sex==='H'&&!a.tentado&&!a.role&&ageY(a)>=2).length;if(n)L.push({t:`Tentar ${n} hembras en la placita`,d:false})}
- if(S.porVer.length)L.push({t:'Ir a la plaza: hay una corrida de tu hierro',d:false});
  return L}
 function drawTasks(){const el=$('#h3tasks');if(!el||el.hidden)return;const L=tareas();const key=(W3.tasksMin?'m':'')+L.map(x=>x.t+x.d).join('|');if(key===W3.tasksKey)return;W3.tasksKey=key;
  const pend=L.filter(x=>!x.d).length;el.innerHTML=W3.tasksMin?`<b>Tareas del mes · ${pend} pendientes</b>`:`<b>Tareas del mes</b><ul>${L.map(x=>`<li class="${x.d?'ok':''}">${esc(x.t)}</li>`).join('')}</ul>`}
@@ -540,7 +539,7 @@ function fincaTick(dt){
  const nearAnimal=(r)=>{let n=null,nd=r;for(const h of W3.herd){const d=Math.hypot(h.x-px,h.z-pz);if(d<nd){nd=d;n=h}}return n?{h:n,d:nd}:null};
  const apartarOpt=h=>{const of=S.offers.filter(o=>o.st==='nueva'&&eligible(h.a,o));if(!of.length)return null;const o=h.a.mark?S.offers.find(x=>x.id===h.a.mark)||of[0]:of[0];const n=campo().filter(a=>a.mark===o.id).length;
   return {l:h.a.mark?`Quitar de la reseña (${n}/${o.n})`:`Apartar para ${o.feria} (${n}/${o.n})`,fn:()=>apartar(h,o)}};
- if(W3.drive){best={l:'Bajar de la camioneta',fn:bajar};if(Math.hypot(px-W3.porteria.x,pz-W3.porteria.z)<10)sec={l:'Salir hacia la plaza',fn:irPlaza}}
+ if(W3.drive){best={l:'Bajar de la camioneta',fn:bajar}}
  else if(W3.ride){const A=W3.acoso;
   if(A){const h=A.h,dx=h.x-Hh.x,dz=h.z-Hh.z,d=Math.hypot(dx,dz),ahead=(dx*Math.sin(Hh.yaw)+dz*Math.cos(Hh.yaw))>0;A.ok=d<3.6&&d>.9&&ahead&&Hh.v>6;
    best=A.ok?{l:'¡Derribar!',fn:derribar}:{l:`Acoso · ${Math.max(0,Math.ceil(18-A.t))} s`,fn:()=>{}};sec={l:'Dejar el acoso',fn:()=>finAcoso(false)}}
@@ -674,7 +673,6 @@ function mayoral(){
  const c=campo();const t=[];
  const sin=c.filter(a=>!a.herrado).length,pendT=c.filter(a=>a.sex==='H'&&!a.tentado&&!a.role&&ageY(a)>=2).length,nuevas=S.offers.filter(o=>o.st==='nueva');
  const her=c.filter(a=>a.salud<55);const sems=c.filter(a=>a.role==='semental');
- if(S.porVer.length)t.push('Hay una corrida de nuestro hierro. Coge la camioneta y sal por la portería.');
  if(S.escapado){const a=byId(S.escapado.id);if(a)t.push(`Se nos ha escapado ${a.name} por la cerca rota de ${RKN[S.escapado.rk]}. Coge el caballo y devuélvelo antes de que acabe el mes.`)}
  if(S.roto)t.push(`Hay una cerca rota en el cercado de ${RKN[S.roto.rk]}. Coge las herramientas del cuarto de aperos y arréglala.`);
  if(nuevas.length)t.push(`Han llamado ${nuevas.length} ${nuevas.length>1?'empresas':'empresa'}. Aparta los toros en el cercado y luego, a caballo, arréalos a los corrales.`);
@@ -731,9 +729,6 @@ function vaqueros(id){const o=S.offers.find(x=>x.id===id);const mk=campo().filte
 function embarcar(id){const o=S.offers.find(x=>x.id===id);const ids=campo().filter(a=>a.mark===o.id&&a.encd&&eligible(a,o)).map(a=>a.id);if(ids.length!==o.n)return;
  o.toros=ids;o.st='aceptada';ids.forEach(i=>{const a=byId(i);a.res=o.id;a.mark=null;a.encd=false});for(const a of campo())if(a.mark===o.id){a.mark=null;a.encd=false}
  log(`Embarcados para ${o.plaza}.`);save();closeModal();rebuildFinca();render();toast(`Toros embarcados. Tu hierro se anuncia en ${o.plaza}.`)}
-function irPlaza(){if(S.porVer.length){enterPlaza(S.porVer[0]);return}
- const nx=S.offers.filter(o=>o.st==='aceptada').sort((a,b)=>a.abs-b.abs)[0];
- toast(nx?`Tu próximo festejo: ${nx.plaza}, ${MESES[nx.abs%12]}. Avanza los meses hasta entonces.`:'No tienes festejos anunciados. Aparta toros y embárcalos en los corrales.')}
 function machoModal(){const c=campo().filter(a=>a.sex==='M'&&!a.role&&!a.tentado&&a.res==null&&!a.mark&&ageY(a)>=3&&ageY(a)<=5).sort((a,b)=>(est(b).bra||0)-(est(a).bra||0)).slice(0,12);
  modal('Tienta de machos',`<div class="stack"><p class="muted" style="margin:0">Un macho tentado ya no puede lidiarse en plaza: o queda como semental o se vende para festejos populares. Elige a uno de reata contrastada (${eur(tCost('M'))}).</p>
  ${c.length?`<div class="list">${c.map(a=>{const e=est(a);return `<div class="task"><span class="t"><b>${esc(a.name)}</b> <span class="mono muted">${a.num??''}</span><br><small class="muted">${ageY(a)} años · ${a.pelo} · ${a.peso} kg${e.bra?` · reata ~${e.bra}`:''}</small></span><button class="btn sm oro" onclick="closeModal();startTienta('M',${a.id})">Tentar</button></div>`}).join('')}</div>`:'<p class="muted">No hay machos de 3 a 5 años disponibles.</p>'}</div>`)}

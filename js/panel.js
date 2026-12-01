@@ -9,8 +9,6 @@ const Bus={h:{},on(ev,f){(this.h[ev]=this.h[ev]||[]).push(f)},emit(ev,d){for(con
 if(typeof cResolver==='function'){const _r=cResolver;cResolver=function(o){const r=_r.apply(this,arguments);if(r)Bus.emit('EVENT_COMPLETED',{tipo:'corro',id:o.id,res:r});return r}}
 /* ---------- avisos ---------- */
 function avisos(){if(!S)return [];const A=[],c=campo(),ab=absNow();const add=(nivel,txt,acc,ico)=>A.push({nivel,txt,acc,ico});
- if(S.porVer&&S.porVer.length)add('oro',`${S.porVer.length} ${S.porVer.length>1?'corridas listas':'corrida lista'} para ver`,`enterPlaza(${S.porVer[0]})`,'plazaI');
- try{const p=calPend();if(p.length)add('rojo',`Hoy: ${p[0].t} (${p[0].s})`,'calEventoHoy()','cal')}catch(e){}
  const nuevas=S.offers.filter(o=>o.st==='nueva');const urg=nuevas.filter(o=>o.abs-ab<=1);
  if(urg.length)add('rojo',`${urg.length} ${urg.length>1?'ofertas caducan':'oferta caduca'} este mes sin responder`,"go('ofertas')",'mon');else if(nuevas.length)add('',`${nuevas.length} ofertas sin responder`,"go('ofertas')",'mon');
  const sinRes=S.offers.filter(o=>o.st==='aceptada'&&(!o.toros||o.toros.length<(o.n||1)));if(sinRes.length)add('rojo',`${sinRes.length} ${sinRes.length>1?'corridas aceptadas':'corrida aceptada'} sin todos los toros reseñados`,"go('ofertas')",'toro');
