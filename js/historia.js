@@ -157,6 +157,8 @@ function historiaMes(rep){finanzasMes(rep)}
  w('capacidad',o=>function(){const c=o.apply(this,arguments);return S&&S.fin&&S.fin.arr?c-S.fin.arr:c});
  w('renderInicio',o=>function(el){o.apply(this,arguments);if(S){stInit();el.insertAdjacentHTML('afterbegin',historiaCard())}});
  w('renderMercado',o=>function(el){o.apply(this,arguments);if(S)el.insertAdjacentHTML('beforeend',finanzasHTML())});
- w('render',o=>function(){const r=o.apply(this,arguments);if(S&&!document.getElementById('ov')){stInit();setTimeout(()=>{if(!document.getElementById('ov'))historiaCheck()},350)}return r});
+ // los capítulos no salen encima de una corrida, un festejo o la finca en 3D: esperan a volver a los menús
+const stEn3D=()=>typeof W3!=='undefined'&&(W3.on||W3.run);
+w('render',o=>function(){const r=o.apply(this,arguments);if(S&&!document.getElementById('ov')&&!stEn3D()){stInit();setTimeout(()=>{if(!document.getElementById('ov')&&!stEn3D()&&!document.getElementById('diaF'))historiaCheck()},350)}return r});
 })();
 

@@ -898,7 +898,7 @@ function verCorrida(id){
   <div class="ring-wrap"><canvas id="ring"></canvas></div>
   <div class="capt" id="pcap" aria-live="polite"></div>
   <div class="row"><button class="btn sm" id="ppause" onclick="PLAY.pause=!PLAY.pause;this.textContent=PLAY.pause?'Seguir':'Pausa'">Pausa</button>
-   <button class="btn sm" id="pspd" onclick="PLAY.spd=PLAY.spd===1?2:PLAY.spd===2?4:1;this.textContent='×'+PLAY.spd">×1</button><span class="sp"></span>
+   <button class="btn sm" id="pspd" onclick="PLAY.spd=PLAY.spd===1?2:PLAY.spd===2?4:1;this.textContent='Vel. '+PLAY.spd+'×'">Vel. 1×</button><span class="sp"></span>
    <button class="btn sm" onclick="nextToro()">Siguiente toro</button><button class="btn sm oro" onclick="endCorrida()">Resumen</button><button class="btn sm" onclick="closeModal();enterPlaza(${r.id})">En 3D</button></div>
   <div id="psum"></div></div>`,()=>{PLAY=null});
  const cv=$('#ring');const H=Math.round(Math.min(380,cv.clientWidth*.66));const f=fitCanvas(cv,H);

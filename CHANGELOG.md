@@ -1,5 +1,12 @@
 # Cambios
 
+## Vistas en directo más profesionales
+- Corrida: marcador de televisión arriba a la izquierda (plaza, feria, toro y su número, matador y suerte que se ejecuta), que se aparta al salir el resultado.
+- Corrida: la sombra de los tendidos sobre el albero vuelve a ser la curva de sol y sombra de una plaza; antes salía un rectángulo oscuro de bordes rectos.
+- Corro: marcador igual (fiesta, pueblo, res en la calle, festejo y turno «Res 2 de 6»).
+- Los capítulos de la historia ya no salen encima de una corrida, un festejo o la finca en 3D, y al entrar en una vista 3D se cierra cualquier ventana de los menús.
+- Botones de velocidad legibles («Vel. 2×» en lugar de «×2», que parecía «+2»); buscador de la ganadería sin texto cortado.
+
 ## El día del festejo, a pantalla completa
 - Cuando llega el día de una corrida aceptada o de un festejo del corro, el juego se para y lo anuncia a pantalla completa: fecha, plaza o pueblo, feria, toros reseñados y lo que cobras, con dos botones: ir a la plaza en directo o simularlo.
 - «Avanzar a <mes>» ya no se salta los festejos: avanza día a día y se para en el siguiente.
