@@ -1,5 +1,10 @@
 # Cambios
 
+## El día del festejo, a pantalla completa
+- Cuando llega el día de una corrida aceptada o de un festejo del corro, el juego se para y lo anuncia a pantalla completa: fecha, plaza o pueblo, feria, toros reseñados y lo que cobras, con dos botones: ir a la plaza en directo o simularlo.
+- «Avanzar a <mes>» ya no se salta los festejos: avanza día a día y se para en el siguiente.
+- Fuera los caminos viejos: la tarea «Ir a la plaza», el aviso de «corrida lista para ver» y la salida a la plaza por la portería de la finca.
+
 ## Corro: vacas realistas y noche de verdad en el bou embolat
 - Vacas y becerros con el modelo realista de los toros (pelo con relieve y brillo), con hechuras de hembra: sin morrillo, cuello y papada finos, cuerpo más estrecho. Fuera el modelo de bloques.
 - De noche la plaza ya no se ilumina como de día: el reflejo del cielo diurno se reduce al mínimo y mandan la luna, los faroles y las bombillas, con resplandor HDR.

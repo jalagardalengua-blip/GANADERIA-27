@@ -56,7 +56,8 @@ function temporadaStrip(){const acep=S.offers.filter(o=>o.st==='aceptada');
  return `<div class="season" role="list">${MESES.map((m,i)=>{const ab=S.year*12+i,fer=FERIAS.filter(f=>f.m===i),mine=acep.filter(o=>o.abs===ab);return `<span role="listitem" class="sm ${i===S.month?'now':''} ${i<S.month?'past':''} ${mine.length?'mine':''}"><b>${m.slice(0,3)}</b><small>${mine.length?esc(mine[0].feria):fer.length?esc(fer[0].feria):'—'}</small></span>`}).join('')}</div>`}
 function renderInicio(el){
  const nuevas=S.offers.filter(o=>o.st==='nueva').sort((a,b)=>a.abs-b.abs),acep=S.offers.filter(o=>o.st==='aceptada').sort((a,b)=>a.abs-b.abs);
- const pv=S.porVer.length?S.hist.find(h=>h.id===S.porVer[0]):null;const pos=miPos(),rk=ranking(),rhechos=S.retos.filter(r=>r.done).length;
+ const pv=null;   // las corridas del día se anuncian a pantalla completa (festejo-dia.js)
+const pos=miPos(),rk=ranking(),rhechos=S.retos.filter(r=>r.done).length;
  el.innerHTML=`<div class="stack" style="gap:1rem">
  ${pv||acep.length?(()=>{const o=pv||acep[0],tor=pv?pv.toros:o.toros.map(id=>byId(id)).filter(Boolean),pm=tor.length?Math.round(tor.reduce((s,t)=>s+t.peso,0)/tor.length):0,ciudad=(o.plaza.match(/\(([^)]+)\)/)||[])[1]||o.plaza.split(' · ')[0];
   return `<div class="palco"><div class="img" style="background-image:url(img/palco.jpg)"></div><span class="ptag">${ICO.plazaI.replace('<svg','<svg class="ico"')}<span><b>Plaza de toros</b><small>${esc(ciudad)}</small></span></span>
@@ -79,7 +80,6 @@ function renderInicio(el){
 function listaTareas(){const c=campo(),T=[];
  const sin=c.filter(a=>!a.herrado).length,pendT=c.filter(a=>a.sex==='H'&&!a.tentado&&!a.role&&ageY(a)>=2).length,dec=c.filter(a=>a.sex==='H'&&a.tentado&&!a.role).length,nuevas=S.offers.filter(o=>o.st==='nueva'),sems=c.filter(a=>a.role==='semental');
  const mk=c.filter(a=>a.mark),enc=mk.filter(a=>a.encd).length,inj=c.filter(a=>a.salud<55);
- if(S.porVer.length)T.push({t:'Corrida de tu hierro en la plaza',p:`enterPlaza(${S.porVer[0]})`,pl:'Ir a la plaza',d:`verCorrida(${S.porVer[0]})`,dl:'Resumen',oro:1});
  if(nuevas.length)T.push({t:`${nuevas.length} ${nuevas.length>1?'ofertas':'oferta'} sin responder`,p:`go('ofertas')`,pl:'Ver'});
  if(mk.length&&enc<mk.length)T.push({t:`Encerrar ${mk.length-enc} toros apartados`,p:`irA3D('caballo')`,pl:'Hacerlo yo',d:'ofertasModal()',dl:'Vaqueros'});
  if(S.month>=7&&sin)T.push({t:`Herrar ${sin} becerros`,p:`irA3D('hierro')`,pl:'Hacerlo yo',d:'herradero();render()',dl:`Mayoral · ${eur(sin*35)}`});
