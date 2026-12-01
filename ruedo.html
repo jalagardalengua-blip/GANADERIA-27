@@ -113,7 +113,15 @@ body.cine .bar{height:0}
 .btnR.oro{border-radius:12px}
 .vig{background:radial-gradient(130% 100% at 50% 45%,transparent 62%,rgba(0,0,0,.4) 100%)!important}
 
-#cartel{display:none!important}
+/* marcador de televisión: compacto arriba a la izquierda (plaza, toro, matador y suerte que se ejecuta) */
+#cartel{display:block!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:max(10px,env(safe-area-inset-left,0px))!important;max-width:min(300px,calc(100% - 130px))!important;padding:7px 14px 8px 10px!important;border-radius:0 10px 10px 0!important;transition:opacity .3s}
+#cartel .eyebrow{font-size:9px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cartel h1{font-size:clamp(16px,2.4vw,22px)!important;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cartel .suit{font-size:11px!important;margin:2px 0 0}
+#cartel .toro{font-size:11px!important;margin:1px 0 0;color:#cfc6b4}
+#cartel .suerte{margin-top:5px!important;padding-top:4px!important}
+#cartel .suerte b{font-size:13px!important}#cartel .suerte small{font-size:9px!important}
+body.cine #cartel,#stage:has(#res.on) #cartel{opacity:0}
 /* ---------- barra mínima (como en el corro) ---------- */
 .bar2{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px;opacity:.82;transition:opacity .25s;pointer-events:none}
 .bar2:hover,.bar2:focus-within{opacity:1}
@@ -363,8 +371,10 @@ function init(){
  pmrem=new THREE.PMREMGenerator(renderer);
  sky=new THREE.Sky();sky.scale.setScalar(450);scene.add(sky);
  hemi=new THREE.HemisphereLight(0xffffff,0x886644,.5);scene.add(hemi);
- sun=new THREE.DirectionalLight(0xffffff,2.5);sun.castShadow=true;sun.shadow.mapSize.set(mobile?1024:4096,mobile?1024:4096);if(mobile)renderer.shadowMap.type=THREE.PCFShadowMap;
- const sc=sun.shadow.camera;sc.left=-36;sc.right=36;sc.top=36;sc.bottom=-36;sc.near=1;sc.far=240;sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;
+ sun=new THREE.DirectionalLight(0xffffff,2.5);sun.castShadow=true;sun.shadow.mapSize.set(mobile?2048:4096,mobile?2048:4096);if(mobile)renderer.shadowMap.type=THREE.PCFShadowMap;
+ /* la caja de sombras cubre todo el ruedo y los tendidos: con una caja pequeña que seguía al toro, la sombra de los
+    tendidos de la tarde se cortaba en un rectángulo sobre el albero */
+ const sc=sun.shadow.camera;sc.left=-60;sc.right=60;sc.top=60;sc.bottom=-60;sc.near=1;sc.far=240;sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;
  scene.add(sun);scene.add(sun.target);
  scene.fog=new THREE.FogExp2(0xd8cbb6,.0022);
  buildPlaza();
@@ -491,15 +501,20 @@ function plazaVSPon(m){const s=PVS.s,sy=s*PVS.ky;
  const quita=[],gradas=[];
  m.traverse(o=>{if(!o.isMesh)return;let n=o.name,p=o.parent;while(p&&p!==m){n+=' '+p.name;p=p.parent;}
   if(OCULTA.test(n)){quita.push(o);return;}
-  o.castShadow=true;o.receiveShadow=Math.min(innerWidth,innerHeight)>=700||/grada|Escalon/i.test(n);
+  o.castShadow=false;o.receiveShadow=Math.min(innerWidth,innerHeight)>=700||/grada|Escalon/i.test(n);
   for(const mt of [].concat(o.material)){if(mt.isMeshStandardMaterial){mt.envMapIntensity=.7;mt.roughness=Math.max(mt.roughness,.55);mt.metalness=Math.min(mt.metalness,.3);}
    if(/Lona|Bandera|Espana|Banderin|Papel|Lamina1/i.test(n))mt.side=THREE.DoubleSide;
    if(/Lona/.test(n)&&mt.map&&!mt.map.__vf){mt.map.__vf=1;mt.map.repeat.y=-1;mt.map.offset.y=1;}}
   if(/grada|Escalon/i.test(n))gradas.push(o);});
  for(const o of quita)o.parent.remove(o);
  scene.add(G);G.updateMatrixWorld(true);
+ /* las losas planas del modelo (suelos, cubiertas finas) no dan sombra: una de ellas, invisible desde arriba, dibujaba
+    un rectángulo oscuro sobre el albero */
+ {const bb=new THREE.Box3(),sz=new V3();G.traverse(o=>{if(!o.isMesh)return;bb.setFromObject(o);bb.getSize(sz);if(sz.y<.9&&sz.x*sz.z>60)o.castShadow=false;});}
  // la plaza hecha por código: fuera tendidos, galería, cubiertas, banderas y focos; se queda el ruedo con su barrera
- for(const o of (plaza.arq||[]).concat(plaza.tend||[]))scene.remove(o);
+ /* la plaza hecha por código se queda solo como «sombra»: no se ve, pero sus tendidos redondos dan sobre el albero la
+    línea curva de sol y sombra de una plaza de verdad (la del modelo, poligonal, la dibujaba a tramos rectos) */
+ for(const o of (plaza.arq||[]).concat(plaza.tend||[]))o.traverse(m=>{if(!m.isMesh)return;m.castShadow=true;m.receiveShadow=false;const mats=[].concat(m.material).map(x=>{const c=x.clone();c.colorWrite=false;c.depthWrite=false;return c});m.material=Array.isArray(m.material)?mats:mats[0];});
  flags.length=0;lamps=new THREE.Group();lamps.visible=ui.luz==='noche';scene.add(lamps);
  // contrabarrera y paso del callejón hasta la primera fila del modelo
  const h0=(16-PVS.c[1])*sy,r1=186*s+.05;
@@ -1399,7 +1414,7 @@ function initPanel(){const $=id=>document.getElementById(id);const msg=m=>parent
   {const bh=$('bHD');if(bh){bh.hidden=true;bh.textContent=HI.on?'HD: sí':'HD: no';bh.classList.toggle('on',HI.on);bh.onclick=()=>hiPon(!HI.on);}}
   let ini='tendido';if(bv){pon(ini);bv.onclick=()=>{const i=VIS.findIndex(v=>v[0]===ui.cam);pon(VIS[(i+1)%VIS.length][0]);}}}
  const cams=['cine','tendido','callejon','raso','torero','toro','cenital'],vels=[1,2,4,8,.5];
- const pinta=()=>{$('bVel').textContent='×'+String(ui.speed).replace('.',',');};
+ const pinta=()=>{$('bVel').textContent='Velocidad '+String(ui.speed).replace('.',',')+'×';};
  
  $('bVel').onclick=()=>{ui.speed=vels[(vels.indexOf(ui.speed)+1)%vels.length];ui.paused=false;pinta();try{localStorage.setItem('ruedoVel',ui.speed)}catch(e){}};
  $('bSup').hidden=!JUEGO.on;setInterval(()=>{const b=$('bSup');b.hidden=!JUEGO.on||D.phase==='suprema'||D.phase==='fin';pinta();},500);
@@ -1482,7 +1497,7 @@ function frame(now){requestAnimationFrame(frame);try{if(last)autoCalidad(Math.mi
  {const nS=Math.min(8,Math.max(1,Math.ceil(dt/.05))),h=dt/nS;for(let s=0;s<nS;s++){if(h>0){simTime+=h;updateDirector(h);}updateBull(h);updateTorero(h);supremaPost(h);}}updateDust(dt);
  oleLevel=Math.max(0,oleLevel-dt*.45);PAN.t-=dtR;crowdU.uPan.value=damp(crowdU.uPan.value,PAN.t>0?1:0,1.6,dtR);crowdU.uOle.value=smooth(0,.6,oleLevel);crowdU.uTime.value=simTime;
  for(const fl of flags){const a=fl.m.geometry.attributes.position,b=fl.base;for(let i=0;i<a.count;i++){const x=b[i*3];a.array[i*3+2]=Math.sin(x*4-simTime*6+fl.ph)*.14*x+Math.sin(x*7-simTime*9)*.03*x;}a.needsUpdate=true;if((SOMB.f=(SOMB.f||0)+1)%3===0)fl.m.geometry.computeVertexNormals();}
- const focus=T.clone().lerp(B,.38);
+ const focus=new V3(0,0,0);   // sombras fijas sobre el centro del ruedo (ver la caja de sombras)
  /* la caja de sombras se mueve a saltos de un píxel de su mapa: así los bordes de las sombras no tiemblan al seguir al toro */
  {if(!SOMB.R){SOMB.R=new THREE.Matrix4().lookAt(sun.userData.dir,new V3(0,0,0),new V3(0,1,0));SOMB.Ri=SOMB.R.clone().invert();SOMB.tx=(sun.shadow.camera.right-sun.shadow.camera.left)/sun.shadow.mapSize.x;}
   const lp=focus.clone().applyMatrix4(SOMB.Ri);lp.x=Math.round(lp.x/SOMB.tx)*SOMB.tx;lp.y=Math.round(lp.y/SOMB.tx)*SOMB.tx;focus.copy(lp.applyMatrix4(SOMB.R));}

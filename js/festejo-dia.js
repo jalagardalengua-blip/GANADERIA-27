@@ -32,7 +32,7 @@ function dfHtml({img,k,fecha,t,s,dat,toros,bots,mas}){return `<div class="dfImg"
 /* el aviso; devuelve true si ha salido */
 function diaFestejo(){if(!S||DFS.on||document.getElementById('diaF'))return false;
  // no interrumpe una corrida o un festejo en marcha, ni una ventana abierta (p. ej. el resultado de otra corrida)
- if(typeof W3!=='undefined'&&W3.run&&W3.mode!=='finca')return false;if(typeof CALS!=='undefined'&&CALS.busy)return false;if(document.getElementById('ov'))return false;
+ if(typeof W3!=='undefined'&&(W3.on||W3.run)&&W3.mode!=='finca')return false;if(typeof CALS!=='undefined'&&CALS.busy)return false;if(document.getElementById('ov'))return false;
  let html=null;const f0=calFecha(calDay(),S.month,S.year,true),hoy=f0.charAt(0).toUpperCase()+f0.slice(1).replace(' ',', ');
  const ev=typeof calPend==='function'?calPend():[];const e=ev[0];
  if(e&&e.k==='corrida'){const o=e.o,tor=(o.toros||[]).map(id=>byId(id)).filter(Boolean),pm=tor.length?Math.round(tor.reduce((s,t)=>s+(t.peso||0),0)/tor.length):0;
@@ -60,3 +60,5 @@ if(typeof render==='function'){const _rDF=render;render=function(){const r=_rDF.
 if(typeof advance==='function'){const _aDF=advance;advance=function(){try{const ev=window.event;
   if(ev&&ev.type==='click'&&S&&!CALS.inMonth&&!CALS.busy&&typeof calSimular==='function'){calSimular(absNow()+1,1);return}}catch(e){}return _aDF.apply(this,arguments)}}
 if(typeof closeModal==='function'){const _cmDF=closeModal;closeModal=function(){const r=_cmDF.apply(this,arguments);try{if(!DFS.on)setTimeout(()=>{try{diaFestejo()}catch(e){}},120)}catch(e){}return r}}
+// al entrar en una vista 3D se cierra cualquier ventana de los menús que siguiera abierta (no tapa la plaza)
+if(typeof show3D==='function'){const _s3DF=show3D;show3D=function(){try{if(document.getElementById('ov'))closeModal(true)}catch(e){}return _s3DF.apply(this,arguments)}}

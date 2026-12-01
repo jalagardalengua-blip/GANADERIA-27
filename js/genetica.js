@@ -33,7 +33,7 @@ openFicha=function(id){const r=_openFichaG.apply(this,arguments);try{const sh=$(
 UI.q=UI.q||'';UI.ord=UI.ord||'cal';
 const _renderCamadaG=renderCamada;
 renderCamada=function(el){_renderCamadaG.apply(this,arguments);try{const st=el.querySelector('.stack')||el,lst=el.querySelector('.alist');if(!lst)return;
- const bar=document.createElement('div');bar.className='gnBar';bar.innerHTML=`<input id="gnQ" type="search" placeholder="Buscar nombre, número, pelo o encaste" value="${esc(UI.q)}" aria-label="Buscar en la ganadería"><select id="gnO" aria-label="Ordenar">${[['cal','Calidad'],['peso','Peso'],['edad','Edad'],['nom','Nombre'],['num','Número']].map(([k,n])=>`<option value="${k}" ${UI.ord===k?'selected':''}>${n}</option>`).join('')}</select>`;
+ const bar=document.createElement('div');bar.className='gnBar';bar.innerHTML=`<input id="gnQ" type="search" placeholder="Buscar por nombre, nº o pelo" value="${esc(UI.q)}" aria-label="Buscar en la ganadería"><select id="gnO" aria-label="Ordenar">${[['cal','Calidad'],['peso','Peso'],['edad','Edad'],['nom','Nombre'],['num','Número']].map(([k,n])=>`<option value="${k}" ${UI.ord===k?'selected':''}>${n}</option>`).join('')}</select>`;
  const lg=st.querySelector('.legend');(lg||lst).before(bar);
  const rows=[...lst.children].map(r=>{const m=(r.getAttribute('onclick')||r.innerHTML).match(/openFicha\((\d+)\)/);const a=m&&byId(+m[1]);return {r,a,t:a?`${a.name} ${a.num} ${a.pelo} ${a.enc}`.toLowerCase():r.textContent.toLowerCase()}});
  const apply=()=>{const q=UI.q.trim().toLowerCase();const o=UI.ord;const cmp={peso:(x,y)=>y.a.peso-x.a.peso,edad:(x,y)=>x.a.born-y.a.born,nom:(x,y)=>x.a.name.localeCompare(y.a.name),num:(x,y)=>(x.a.num||0)-(y.a.num||0)}[o];

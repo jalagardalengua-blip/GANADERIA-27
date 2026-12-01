@@ -44,3 +44,18 @@ if(typeof buildCalle==='function'){const _bcA=buildCalle;buildCalle=function(nig
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);
   const m=new THREE.MeshBasicMaterial({color:'#000000',alphaMap:ambSombraTex(),transparent:true,opacity:night?.35:.5,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
   const ms=new THREE.Mesh(g,m);ms.renderOrder=1;ms.frustumCulled=false;ms.name='sombraFachadas';sc.add(ms)}}catch(e){console.warn('ambiente',e)}return sc}}
+/* ---------- marcador de televisión del festejo (como en la corrida): pueblo, festejo, res en la calle y su turno ---------- */
+function clBugPinta(){let el=document.getElementById('clBug');const on=typeof W3!=='undefined'&&W3.on&&W3.mode==='calle'&&CL&&!CL.done;
+ if(!on){if(el)el.hidden=true;return}
+ if(!el){el=document.createElement('div');el.id='clBug';el.innerHTML='<small></small><b></b><span></span>';document.body.appendChild(el);
+  const st=document.createElement('style');st.textContent=`#clBug{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));max-width:min(300px,calc(100% - 190px));padding:7px 14px 8px 10px;border-left:3px solid var(--oro);border-radius:0 10px 10px 0;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 50%),rgba(14,15,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none;color:#f3ead8;transition:opacity .3s}
+#clBug small{display:block;font-family:var(--serif);font-size:9px;letter-spacing:.16em;color:var(--oro);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clBug b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(15px,2.3vw,20px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clBug span{display:block;font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:#cfc6b4;margin-top:2px}
+#clBug[hidden]{display:none}`;document.head.appendChild(st)}
+ el.hidden=false;const o=CL.o,F=typeof FEST!=='undefined'&&FEST[o.tipo];const vivos=CL.an.map(cById).filter(a=>a&&a.tipo!=='cabestro');const r=CL.res;
+ el.querySelector('small').textContent=`${o.fiesta?o.fiesta+' · ':''}${o.pueblo}`;
+ el.querySelector('b').textContent=r&&r.a?r.a.name:(F?F.n:'Festejo');
+ el.querySelector('span').textContent=`${F?F.n:''}${vivos.length?` · Res ${Math.min(vivos.length,CL.i+1)} de ${vivos.length}`:''}`}
+if(typeof calleTick==='function'){const _ctB=calleTick;calleTick=function(dt){const r=_ctB.apply(this,arguments);try{AMB.bt=(AMB.bt||0)+dt;if(AMB.bt>.4){AMB.bt=0;clBugPinta()}}catch(e){}return r}}
+if(typeof salirCalle==='function'){const _scB=salirCalle;salirCalle=function(){const r=_scB.apply(this,arguments);try{clBugPinta()}catch(e){}return r}}
