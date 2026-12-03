@@ -1,5 +1,11 @@
 # Cambios
 
+## La cuadrilla, de carne y hueso
+- Los banderilleros y peones ya no son muñecos de cilindros: llevan el mismo cuerpo realista que el matador, con traje de plata, rodillas, codos y tobillos.
+- Corren de verdad: zancada con flexión de rodilla, braceo con los codos doblados, el cuerpo echado hacia delante y el rebote del paso.
+- Parados en el burladero reparten el peso, respiran y siguen al toro con la cabeza. Para clavar levantan los brazos con los palos en las manos.
+- El cuerpo del matador se reutiliza para la cuadrilla sin volver a calcularlo, así la plaza no tarda más en cargar.
+
 ## Cogidas y estocadas con números de plaza
 - Cogidas con parte médico: alrededor del 2,5 % de los toros (en una corrida de seis toros, un herido en una de cada seis o siete tardes, como en las estadísticas reales). Más con toros de casta y poca nobleza y matadores valientes o tremendistas; menos con técnicos. Partes leves, menos graves, reservados y graves.
 - Volteretas y achuchones sin consecuencias: uno de cada doce toros de media (antes podían salir en casi la mitad).
