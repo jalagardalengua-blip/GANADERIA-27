@@ -306,11 +306,20 @@ function lidiar(a,o,mat){
  else t.res=t.score>=84?'vuelta':t.score>=76.5?'ovacion':t.score>=64?'silencio':'pitos';
  const q=.5*N+.3*C+.2*F+gauss()*8-(t.fell?8:0)-(t.rajado?15:0);
  t.trof=t.res==='indulto'?2:q>86?2:q>77?1:0;
- if(t.res!=='indulto'){const sk={artista:.55,tecnico:.75,tremendista:.5,valiente:.6,poderoso:.7}[st]||.6;let ent=1;while(Math.random()>clamp(sk+(t.score-70)/150,.2,.92)&&ent<4)ent++;
-  t.ent=ent;t.esto=Math.random()<(ent===1?.72:.55)?'entera':'media';t.desc=t.esto==='media'&&Math.random()<.5?RI(1,2):0;t.avisos=ent+t.desc>=5?2:ent+t.desc>=4?1:0;
-  if(ent>=2)t.trof=Math.max(0,t.trof-1);if(ent>=3||t.avisos)t.trof=0;if(t.esto==='media'&&t.trof===2)t.trof=1}
- const pc=clamp(.035+(C-65)/350+(65-N)/250+(st==='valiente'?.06:st==='tremendista'?.05:st==='tecnico'?-.02:0),.015,.28);
- if(Math.random()<pc)t.cogida={tercio:Math.random()<.25?'capote':'muleta',pase:RI(1,3),parte:pick(['leve','de pronóstico reservado','de pronóstico menos grave'])};
+ /* Suerte suprema, con números de plaza: algo menos de la mitad de los toros caen al primer viaje, uno de cada tres
+    necesita descabello (también tras una estocada entera si el toro tarda en doblar) y uno de cada ocho o diez
+    escucha un aviso. Los mansos, los toros que se rajan o los que se reservan son más difíciles de cuadrar. */
+ if(t.res!=='indulto'){const sk={artista:.42,tecnico:.58,tremendista:.4,valiente:.48,poderoso:.54}[st]||.47;
+  const p1=clamp(sk+(t.score-70)/220-(t.rajado?.1:0)-(N<50?.06:0)+(t.fell?.05:0),.18,.78);let ent=1;while(Math.random()>p1&&ent<5)ent++;
+  t.ent=ent;t.esto=Math.random()<(ent===1?.66:.5)?'entera':'media';
+  t.desc=t.esto==='media'?(Math.random()<.65?RI(1,3):0):(Math.random()<.18?RI(1,2):0);
+  const tiempo=ent*1.6+t.desc*.9;t.avisos=tiempo>=10?2:tiempo>=6.6?1:0;
+  if(ent>=2||t.desc>=2)t.trof=Math.max(0,t.trof-1);if(ent>=3||t.avisos)t.trof=0;if(t.esto==='media'&&t.trof===2)t.trof=1}
+ /* Cogidas con parte médico, con números reales: en una corrida de toros hay un herido en algo menos de una de cada
+    cinco tardes (≈18,75 %), casi tres de cada cuatro son matadores; por toro sale en torno al 2,5 %. Más con toros
+    de casta y poca nobleza y con matadores que se arriman. Gravedad repartida como en los partes reales. */
+ const pc=clamp(.022+(C-65)/650+(65-N)/500+(st==='valiente'?.012:st==='tremendista'?.016:st==='tecnico'?-.006:0),.006,.075);
+ if(Math.random()<pc){const g=Math.random();t.cogida={tercio:Math.random()<.25?'capote':'muleta',pase:RI(1,3),parte:g<.27?'leve':g<.48?'de pronóstico menos grave':g<.73?'de pronóstico reservado':'grave'}}
  return t;
 }
 function celebrar(o){

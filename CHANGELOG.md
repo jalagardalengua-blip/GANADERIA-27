@@ -1,5 +1,11 @@
 # Cambios
 
+## Cogidas y estocadas con números de plaza
+- Cogidas con parte médico: alrededor del 2,5 % de los toros (en una corrida de seis toros, un herido en una de cada seis o siete tardes, como en las estadísticas reales). Más con toros de casta y poca nobleza y matadores valientes o tremendistas; menos con técnicos. Partes leves, menos graves, reservados y graves.
+- Volteretas y achuchones sin consecuencias: uno de cada doce toros de media (antes podían salir en casi la mitad).
+- Matar es más difícil: algo menos de la mitad de los toros caen al primer viaje, hay hasta cuatro pinchazos, uno de cada tres necesita descabello (también tras una estocada entera si el toro tarda en doblar) y uno de cada siete escucha un aviso. Mansos, rajados y toros que se reservan cuestan más.
+- Las orejas se resienten con los pinchazos, los descabellos y los avisos.
+
 ## Vistas en directo más profesionales
 - Corrida: marcador de televisión arriba a la izquierda (plaza, feria, toro y su número, matador y suerte que se ejecuta), que se aparta al salir el resultado.
 - Corrida: la sombra de los tendidos sobre el albero vuelve a ser la curva de sol y sombra de una plaza; antes salía un rectángulo oscuro de bordes rectos.
