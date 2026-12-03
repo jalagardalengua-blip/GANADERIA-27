@@ -1,5 +1,11 @@
 # Cambios
 
+## Banderilleros de verdad en la corrida en directo
+- Los banderilleros y peones son ahora el modelo 3D del banderillero (traje de luces, montera, cara y manos detalladas), con esqueleto propio: se doblan rodillas, codos, tobillos, tronco y cabeza.
+- Cómo actúan, como en la plaza: esperan en el burladero con el peso en una pierna siguiendo al toro con la mirada; salen corriendo con los palos en las manos y el arpón por delante; citan con los brazos en alto, el pecho fuera, de puntillas y con pasitos cortos llamando al toro; arrancan en carrera con los brazos altos; en la reunión se asoman al balcón, se alzan de puntas y dejan caer los palos en lo alto del morrillo; y salen corriendo mirando al toro.
+- Los palos van agarrados por el extremo y abiertos, como se llevan de verdad.
+- Los tres peones tienen tallas algo distintas. El modelo se aligeró (de 88 MB a 2,5 MB) sin perder detalle a la distancia de la cámara.
+
 ## La cuadrilla, de carne y hueso
 - Los banderilleros y peones ya no son muñecos de cilindros: llevan el mismo cuerpo realista que el matador, con traje de plata, rodillas, codos y tobillos.
 - Corren de verdad: zancada con flexión de rodilla, braceo con los codos doblados, el cuerpo echado hacia delante y el rebote del paso.

@@ -37,3 +37,6 @@
 
 ## Camioneta de la finca 3D
 - `modelos/camioneta.glb`: **«Toyota Fortuner 2021»**, de **Asadawut.Kaewma** (Sketchfab, https://sketchfab.com/3d-models/toyota-fortuner-2021-a70b997f11b7482e9affbf318a508f85), licencia **CC BY 4.0**. Modificado: sin el interior, malla simplificada (452.000 → 80.000 triángulos), texturas a 512 px en JPEG y cuantizada (glTF-Transform); ruedas separadas por código en `js/camioneta.js`.
+
+## Banderillero de la corrida en directo
+- `modelos/banderillero.glb`: modelo aportado por el jugador (archivo «Banderillero.glb»). Modificado: aligerado de 1,7 millones a 42.000 triángulos, texturas a 2048/1024 px en JPEG, centrado y a escala (de los pies a lo alto de la montera = 1). El esqueleto se le pone en el juego (`toreroPiel` con `mod:BGLB` en `ruedo.html`).
