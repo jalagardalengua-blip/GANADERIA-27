@@ -6,7 +6,7 @@ const MOD={lib:{},prom:{},tex:{},mats:{},plaza:{},off:false};
 const MODB='modelos/';
 const MODQ=()=>!MOD.off&&typeof THREE!=='undefined'&&!!THREE.GLTFLoader&&!!THREE.SkeletonUtils&&(W3.q||'media')!=='baja';
 const PELOF={negro:'negro','cárdeno':'cardeno',entrepelado:'entrepelado',colorado:'colorado','castaño':'castano',jabonero:'jabonero',salinero:'salinero',burraco:'burraco'};
-const FINCA_GLB=['cortijo','portada','abrevadero','comedero','pacas','placita','encina','olivo','camioneta','barril_1','barril_2','cantaro','tinaja_ceramica','macetero_barro','maceta','banco_madera','farol','cubo_madera','carretilla_mano','sacos_abono','botas_goma','escoba','hacha','hachuela','tocon','neumatico_viejo','bombona_gas','roca_1','pedrusco'];
+const FINCA_GLB=['cortijo','portada','abrevadero','comedero','pacas','placita','encina','olivo','camioneta','barril_1','barril_2','cantaro','tinaja_ceramica','macetero_barro','maceta','banco_madera','farol','cubo_madera','carretilla_mano','sacos_abono','botas_goma','escoba','hacha','hachuela','tocon','neumatico_viejo','bombona_gas','roca_1','pedrusco','nave','aperos','hierba_1','hierba_2','hierba_3','ramas_secas','tronco_seco','tocon_2','lumbre_piedra','caja_madera','cesta_mimbre','regadera','rocas_1','rocas_2','pena_2','cubo_2','escalera','bota_vino','estufa_bidon','bidon'];
 const GENTE_GLB=['aficionado_1','aficionado_2','aficionado_3','aficionado_4'];
 const PLAZA_GLB={ventas:{R:30},maestranza:{R:31},valencia:{R:26},ronda:{R:33}};
 
@@ -26,7 +26,9 @@ function modPreload(){if(!MODQ()||MOD.started)return;MOD.started=true;
   if(W3.on&&W3.mode==='finca')rebuildFinca();
   ['res_toro_hd','res_vaca_hd','res_becerro_hd'].forEach(n=>modGet(n).catch(()=>null));Object.values(PELOF).forEach(p=>modTex(MODB+'pelo_hd/'+p+'.webp'))}).catch(e=>console.warn('reses GLB',e));
  Promise.all(FINCA_GLB.map(n=>modGet(n,'finca/').catch(()=>null))).then(()=>{MOD.finca=true;if(W3.on&&W3.mode==='finca')rebuildFinca()});
- GENTE_GLB.forEach(n=>modGet(n,'gente/').catch(()=>null))}
+ GENTE_GLB.forEach(n=>modGet(n,'gente/').catch(()=>null));
+ modGet('perro').then(()=>{if(W3.on&&W3.mode==='finca'&&W3.FX&&!W3.FX.perros)rebuildFinca()}).catch(()=>null);
+ ['hierba','tierra'].forEach(n=>modTex(MODB+'suelo/'+n+'.webp'))}
 function modPLR(){return MODQ()&&MOD.lib['finca/placita']?9.5:7}
 
 /* ---------- utilidades ---------- */
@@ -148,9 +150,10 @@ function modFinca(FX){if(!MODQ())return;const sc=FX.sc,L=MOD.lib,fx=FX.glb=[];co
  for(let i=0;i<220;i++){const x=(rr()-.5)*300,z=(rr()-.5)*300;if(!free(x,z))continue;const ks=Object.keys(rocks),k=ks[Math.floor(rr()*ks.length)];rocks[k].push([x,gH(x,z)-.08,z,rr()*6,RB[k]*(.5+rr()*1.1)])}
  for(const [k,l] of Object.entries(rocks))if(has(k))fx.push(...modInst('finca/'+k,l,sc));
  // visitas de aficionados cuando el cortijo está reformado
+ if(typeof modFinca2==='function')modFinca2(FX);
  FX.gente=[];if(mej('casa')){const pts=[[-6,9.5],[6,10],[0,13.5],[-9,12],[8.5,13]];[0,1].forEach(i=>{const P=modPerson(['aficionado_3','aficionado_4'][i]);if(!P)return;P.root.position.set(pts[i][0],0,pts[i][1]);sc.add(P.root);FX.gente.push({P,pts,wp:i,t:R(2,5),st:'quieto',x:pts[i][0],z:pts[i][1],yaw:0})})}}
 const PLAZA_R0=13;
-function modFincaTick(dt){const FX=W3.FX;if(!FX||!FX.gente)return;
+function modFincaTick(dt){const FX=W3.FX;if(!FX||!FX.gente)return;if(FX.perros&&typeof perrosTick==='function')perrosTick(FX,dt);
  for(const g of FX.gente){g.t-=dt;
   if(g.st==='quieto'){personPlay(g.P,'reposo');if(g.t<=0){g.wp=(g.wp+1+Math.floor(Math.random()*3))%g.pts.length;g.st='anda'}}
   else{const [tx,tz]=g.pts[g.wp],dx=tx-g.x,dz=tz-g.z,d=Math.hypot(dx,dz);personPlay(g.P,'andar');if(d<.3){g.st='quieto';g.t=R(4,10)}else{const v=1.25;g.x+=dx/d*v*dt;g.z+=dz/d*v*dt;g.yaw+=angD(g.yaw,Math.atan2(dx,dz))*Math.min(1,dt*5)}}

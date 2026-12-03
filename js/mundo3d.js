@@ -329,7 +329,7 @@ function rebuildFinca(){
  const ter=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}));ter.receiveShadow=true;sc.add(ter);
  const reform=mej('casa');const wall=M(reform?'#f2ede2':'#d9cbae',.9),roof=M('#a4532f',.8),wood=M('#4a2c1a',.7);
  W3.win=new THREE.MeshStandardMaterial({color:'#2b2420',emissive:'#ffc36b',emissiveIntensity:0,roughness:.6});
- const cj=new THREE.Group();sc.add(cj);const FX={sc,cj,abrev:[],feeds:[]};W3.FX=FX;
+ const cj=new THREE.Group();sc.add(cj);const FX={sc,cj,abrev:[],feeds:[],ter,gr};W3.FX=FX;
  mesh(G.box,wall,18,5,10,0,2.5,0,cj);
  const rs=new THREE.Shape();rs.moveTo(-5.6,0);rs.lineTo(5.6,0);rs.lineTo(0,2.4);rs.closePath();const rg=new THREE.ExtrudeGeometry(rs,{depth:18.8,bevelEnabled:false});rg.translate(0,0,-9.4);
  const rf=new THREE.Mesh(rg,roof);rf.rotation.y=Math.PI/2;rf.position.y=5;rf.castShadow=true;cj.add(rf);
@@ -350,7 +350,7 @@ function rebuildFinca(){
  const may=makePerson({jacket:'#55613e',pants:'#3a3530',shirt:'#ece6da',hat:'campero',hatc:'#5a5148',pole:3.2,belt:'#2a2420'});may.root.position.set(4.5,0,9.5);may.root.rotation.y=-.6;sc.add(may.root);W3.may=may;
  acts.push({x:4.5,z:9.5,r:2.4,l:'Hablar con el mayoral',fn:mayoral});
  // cuarto de aperos
- const ap=new THREE.Group();ap.position.set(-21,0,2);sc.add(ap);mesh(G.box,wall,4.2,2.6,3,0,1.3,0,ap);mesh(G.box,roof,4.6,.25,3.4,0,2.7,0,ap);mesh(G.box,wood,1,2,.1,.9,1,1.52,ap);
+ const ap=new THREE.Group();ap.position.set(-21,0,2);sc.add(ap);FX.ap=ap;mesh(G.box,wall,4.2,2.6,3,0,1.3,0,ap);mesh(G.box,roof,4.6,.25,3.4,0,2.7,0,ap);mesh(G.box,wood,1,2,.1,.9,1,1.52,ap);
  mesh(G.box,M('#c0303a',.6),.5,.35,.3,-1.2,1.1,1.6,ap);mesh(G.box,M('#f4f0e6'),.08,.25,.31,-1.2,1.1,1.61,ap,true);mesh(G.box,M('#f4f0e6'),.25,.08,.31,-1.2,1.1,1.61,ap,true);
  mesh(G.box,wood,.9,.1,.4,.9,.9,1.75,ap);mesh(G.cyl,M('#6b5640'),.03,1,.03,.7,1.3,1.75,ap,true).rotation.z=.3;mesh(G.box,M('#555',.4,.6),.25,.12,.05,.95,1.75,1.75,ap,true);
  col.push({t:'box',x0:-23.3,x1:-18.7,z0:.3,z1:3.7});
@@ -383,7 +383,7 @@ function rebuildFinca(){
   for(const z of [-2.5,2.5,-4.6])for(const x of [1.3,-1.3]){const w=mesh(G.cyl,M('#151515'),.55,.35,.55,x,.55,z,lr);w.rotation.z=Math.PI/2}
   const ramp=mesh(G.box,M('#6e5a44'),2.4,.3,3,28,.7,-32,sc);ramp.rotation.x=.25;col.push({t:'box',x0:26.5,x1:29.5,z0:-42,z1:-33.4})}
  acts.push({x:28,z:-17.5,r:3.2,l:'Corrales: embarcar toros',fn:ofertasModal});
- if(mej('nave')){const nv=new THREE.Group();nv.position.set(6,0,-26);sc.add(nv);mesh(G.box,M('#9aa1a3',.55,.35),14,6,9,0,3,0,nv);mesh(G.box,M('#7c8285',.5,.4),14.6,.3,9.6,0,6.1,0,nv);
+ if(mej('nave')){const nv=new THREE.Group();nv.position.set(6,0,-26);sc.add(nv);FX.nv=nv;mesh(G.box,M('#9aa1a3',.55,.35),14,6,9,0,3,0,nv);mesh(G.box,M('#7c8285',.5,.4),14.6,.3,9.6,0,6.1,0,nv);
   for(const x of [9.5,12.5]){mesh(G.cyl,M('#c7cbcc',.35,.6),1.3,7,1.3,x,4.5,0,nv);const cn=new THREE.Mesh(new THREE.ConeGeometry(1.3,1.6,14),M('#c7cbcc',.35,.6));cn.position.set(x,.6,0);cn.rotation.x=Math.PI;nv.add(cn)}
   col.push({t:'box',x0:-1.4,x1:20.4,z0:-31,z1:-21})}
  // cercados
@@ -408,7 +408,7 @@ function rebuildFinca(){
  else{const pd=new THREE.Mesh(new THREE.CircleGeometry(5,24),M('#5c6f5a',.2,.1));pd.rotation.x=-Math.PI/2;pd.position.set(-70,gH(-70,30)+.06,30);sc.add(pd)}
  const rem=new THREE.Group();rem.position.set(32,0,24);sc.add(rem);FX.rem=rem;mesh(G.box,M('#7a6a4a'),2,1.1,3,0,.9,0,rem);for(let i=0;i<5;i++)mesh(G.box,M('#d9c79a'),.7,.3,.45,-.4+(i%2)*.8,1.6+Math.floor(i/2)*.3,-.8+i*.35,rem);col.push({t:'circ',x:32,z:24,r:1.8});
  acts.push({x:32,z:24,r:2.8,l:'Coger un saco de pienso',cond:()=>!W3.F.carry&&!W3.ride,fn:()=>carry('saco')});
- const lum=new THREE.Group();lum.position.set(-15.5,0,-13);sc.add(lum);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;mesh(G.sph,M('#6f6a62'),.22,.16,.22,Math.cos(a)*.6,.1,Math.sin(a)*.6,lum,true)}
+ const lum=new THREE.Group();lum.position.set(-15.5,0,-13);sc.add(lum);FX.lum=lum;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;mesh(G.sph,M('#6f6a62'),.22,.16,.22,Math.cos(a)*.6,.1,Math.sin(a)*.6,lum,true)}
  const fireOn=S.month>=7&&campo().some(a=>!a.herrado);
  W3.flames=[0,1,2].map(i=>{const f=new THREE.Mesh(new THREE.ConeGeometry(.22-i*.05,.7-i*.12,7),new THREE.MeshBasicMaterial({color:i?'#ffb347':'#ff6a1a',transparent:true,opacity:.9}));f.position.set((i-1)*.15,.35,0);f.visible=fireOn;lum.add(f);return f});
  acts.push({x:-15.5,z:-13,r:2.2,l:()=>fireOn?'Coger el hierro de la lumbre':'Lumbre del herradero',cond:()=>!W3.F.carry&&!W3.ride,fn:()=>{if(!fireOn){toast(S.month<7?'El herradero se hace de agosto a diciembre':'No quedan becerros sin herrar');return}carry('hierro')}});
