@@ -16,7 +16,7 @@ Modo carrera de ganadero de bravo para el navegador y el móvil. Eliges una gana
   - Muros de piedra y tapias encaladas con textura.
   - Dos perros que acompañan al ganadero a pie, a caballo o en camioneta.
   - Placita de tientas con aficionados que se quiebran, huyen por la tapia y entran al quite.
-  - Las Ventas, la Maestranza, Valencia y Ronda, con el público sentado en sus tendidos.
+  - Las Ventas, la Maestranza, Valencia y Ronda, con público realista sentado en sus tendidos, que aplaude en los olés.
   - Créditos en [CREDITOS-3D.md](CREDITOS-3D.md).
 - **Plaza en 3D**: cartel previo, marcador en directo, resumen con nota de cada toro y toro de la tarde; paseíllo, tercios de varas, banderillas y muleta, estilos de torero distintos, cogidas, estocada con pinchazos, descabellos y avisos, petición de oreja, mulillas, vuelta al ruedo e indultos. Clarín, pasodoble y público con sonido.
 
