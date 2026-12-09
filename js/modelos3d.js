@@ -213,11 +213,11 @@ function plazaApply(P,key){if(P.key===key)return;const sc=P.sc;
  P.procL.forEach(m=>m.visible=false);
  if(!D.crowd){const rp=mulberry(R0*7);let seats=D.js.seats;const cap=W3.q==='alta'?9000:5200;if(seats.length>cap){const k=cap/seats.length;seats=seats.filter(()=>rp()<k)}
   seats=seats.map(([a,r,y])=>[a,r*s,y*s,rp()]);
-  const body=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.6,.3),new THREE.MeshStandardMaterial({roughness:.8}),seats.length);
-  const heads=new THREE.InstancedMesh(new THREE.SphereGeometry(.12,8,6),M('#c79a74',.7),seats.length);
+  const body=publicoMesh(seats);
+  const heads=new THREE.InstancedMesh(new THREE.SphereGeometry(.01,3,2),M('#c79a74',.7),seats.length);heads.visible=false;
   const panu=new THREE.InstancedMesh(new THREE.PlaneGeometry(.32,.32),new THREE.MeshBasicMaterial({color:'#fbf8f1',side:THREE.DoubleSide}),seats.length);
   const pcols=['#e9dcc5','#3a4b6e','#8a2f2a','#262626','#c79a45','#6b7d8f','#efe7da','#56634a','#b8735a','#f2e9d0'].map(c=>new THREE.Color(c));const q=new THREE.Object3D();
-  seats.forEach(([a,rad,y,w],i)=>{q.position.set(Math.sin(a)*rad,y,Math.cos(a)*rad);q.rotation.set(0,a+Math.PI,0);q.scale.set(1,1,1);q.updateMatrix();body.setMatrixAt(i,q.matrix);body.setColorAt(i,pcols[Math.floor(w*997)%pcols.length]);
+  seats.forEach(([a,rad,y,w],i)=>{q.position.set(Math.sin(a)*rad,y,Math.cos(a)*rad);q.rotation.set(0,a+Math.PI,0);q.scale.set(1,1,1);q.updateMatrix();body.setMatrixAt(i,q.matrix);{const v=.84+(w*7.3%1)*.22;body.setColorAt(i,new THREE.Color(v,v*.99,v*.97))}
    q.position.y=y+.43;q.updateMatrix();heads.setMatrixAt(i,q.matrix);q.scale.set(0,0,0);q.updateMatrix();panu.setMatrixAt(i,q.matrix)});
   D.crowd={seats,body,heads,panu}}
  swapCrowd(D.crowd);
@@ -226,3 +226,45 @@ function plazaApply(P,key){if(P.key===key)return;const sc=P.sc;
 
 /* arranque: la primera vez que se abre el 3D empieza la descarga de modelos */
 {const _show3D=show3D;show3D=function(){const r=_show3D.apply(this,arguments);if(r)try{modPreload()}catch(e){console.warn(e)}return r}}
+
+
+/* =================== PÚBLICO REALISTA EN LOS TENDIDOS ===================
+   Cada espectador es una imagen de una persona real sentada (personajes de Mixamo
+   fotografiados desde 6 ángulos y en 4 posturas: sentado, sentado inclinado y aplaudiendo).
+   Cada instancia mira siempre a la cámara y elige la foto del ángulo correcto. */
+const PUB={chars:15,poses:4,views:6,cw:112,ch:168,cols:36,aw:4096,ah:1680,W:1.27,H:1.9,y0:-.55};
+const PUBU={uTime:{value:0},uApplause:{value:0}};
+let PUBMAT=null;
+function publicoMat(){if(PUBMAT)return PUBMAT;const t=modTex(MODB+'publico/publico.webp'),tn=modTex(MODB+'publico/publico_n.jpg');t.flipY=tn.flipY=true;t.needsUpdate=tn.needsUpdate=true;
+ const m=new THREE.MeshStandardMaterial({map:t,normalMap:tn,roughness:.85,alphaTest:.5,side:THREE.DoubleSide});
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,PUBU);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+   attribute vec4 aCrowd;
+   uniform float uTime; uniform float uApplause;
+   vec3 bbRightL; vec2 crowdUv;`)
+  .replace('#include <beginnormal_vertex>',`
+   vec3 iPos=vec3(instanceMatrix[3]);
+   vec3 wp=(modelMatrix*vec4(iPos,1.0)).xyz;
+   vec3 toCam=cameraPosition-wp; toCam.y=0.0; toCam=normalize(toCam+vec3(1e-5,0.0,0.0));
+   vec3 bbRight=vec3(toCam.z,0.0,-toCam.x);
+   vec3 c0=vec3(instanceMatrix[0]),c1=vec3(instanceMatrix[1]),c2=vec3(instanceMatrix[2]);float s2=max(dot(c0,c0),1e-6);
+   bbRightL=vec3(dot(bbRight,c0),dot(bbRight,c1),dot(bbRight,c2))/s2;
+   vec3 objectNormal=vec3(dot(toCam,c0),dot(toCam,c1),dot(toCam,c2))/s2;
+   float fa=aCrowd.z; vec3 fwd=vec3(sin(fa),0.0,cos(fa)); vec3 lx=vec3(cos(fa),0.0,-sin(fa));
+   float ang=atan(dot(toCam,lx),dot(toCam,fwd));
+   float view=mod(floor(ang/(6.2831853/${PUB.views}.0)+0.5)+${PUB.views}.0,${PUB.views}.0);
+   float pose=aCrowd.y;
+   if(uApplause>0.0&&fract(aCrowd.w*7.13)>0.35)pose=2.0+step(0.5,fract(uTime*2.6+aCrowd.w));
+   float cell=(aCrowd.x*${PUB.poses}.0+pose)*${PUB.views}.0+view;
+   float col=mod(cell,${PUB.cols}.0),row=floor(cell/${PUB.cols}.0);
+   crowdUv=vec2((col+uv.x)*${PUB.cw}.0/${PUB.aw}.0,1.0-(row+1.0-uv.y)*${PUB.ch}.0/${PUB.ah}.0);
+   #ifdef USE_TANGENT
+   vec3 objectTangent=vec3(tangent.xyz);
+   #endif`)
+  .replace('#include <begin_vertex>','vec3 transformed=bbRightL*position.x+vec3(0.0,position.y,0.0);\n#if defined(USE_MAP)||defined(USE_NORMALMAP)\nvUv=crowdUv;\n#endif')};  // en r128 el uv se asigna antes que la normal: se sobrescribe aquí
+ return PUBMAT=m}
+function publicoMesh(seats){const geo=new THREE.PlaneGeometry(PUB.W,PUB.H);geo.translate(0,PUB.H/2+PUB.y0,0);
+ const im=new THREE.InstancedMesh(geo,publicoMat(),seats.length);const attr=new Float32Array(seats.length*4);const rp=mulberry(seats.length);
+ seats.forEach(([a,r,y,w],i)=>{attr[i*4]=Math.floor(rp()*PUB.chars);attr[i*4+1]=rp()<.3?1:0;attr[i*4+2]=a+Math.PI;attr[i*4+3]=w});
+ geo.setAttribute('aCrowd',new THREE.InstancedBufferAttribute(attr,4));im.receiveShadow=true;im.castShadow=false;im.frustumCulled=false;return im}
+{const _ca=crowdAnim;crowdAnim=function(P,lev,t){_ca(P,lev,t);PUBU.uTime.value=t;PUBU.uApplause.value=lev>.3?1:0}}

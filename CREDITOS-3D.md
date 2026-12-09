@@ -36,6 +36,7 @@ Los tres modelos se han reducido de polígonos y de tamaño de textura para el m
 - Esqueleto y animaciones (andar, galope, olfatear, echarse...): «Husky» de Quaternius, Ultimate Animated Animals (CC0). Se han transferido a la malla con el mismo método que el toro.
 
 ## Mixamo (Adobe)
+- Público de las plazas: 15 personajes de Mixamo fotografiados sentados y aplaudiendo desde 6 ángulos (`modelos/publico/`).
 Aficionados de la tienta y visitas del cortijo, con sus animaciones: reposo, andar, correr, quiebro, recorte, saltos. Uso gratuito dentro del juego.
 
 ## Librerías
