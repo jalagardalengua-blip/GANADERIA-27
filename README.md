@@ -11,7 +11,10 @@ Modo carrera de ganadero de bravo para el navegador y el móvil. Eliges una gana
 - **Tareas**: cada una se puede hacer en persona en la finca 3D (incluido el acoso y derribo a caballo) o delegar pagando al mayoral, vaqueros o veterinario.
 - **Modelos 3D realistas** (calidad Alta y Media):
   - Toros, vacas y becerros animados, en ocho pelos. Pastan, se quedan fijos mirando, escarban, se arrancan humillando, empujan en el peto, derrotan, doblan y caen.
-  - Cortijo, portería, comederos, abrevaderos, encinas y olivos.
+  - Cortijo, portería, nave con silos, cuarto de aperos, herradero con lumbre de piedra, comederos, abrevaderos, encinas y olivos.
+  - Suelo con fotos reales: hierba que cambia de color con la estación, tierra pisada en caminos, patio y cercas, y matas de hierba, ramas y roquedos.
+  - Muros de piedra y tapias encaladas con textura.
+  - Dos perros que acompañan al ganadero a pie, a caballo o en camioneta.
   - Placita de tientas con aficionados que se quiebran, huyen por la tapia y entran al quite.
   - Las Ventas, la Maestranza, Valencia y Ronda, con el público sentado en sus tendidos.
   - Créditos en [CREDITOS-3D.md](CREDITOS-3D.md).
@@ -37,6 +40,7 @@ css/estilo.css        interfaz
 js/juego.js           lógica de la ganadería y pantallas
 js/mundo3d.js         finca, tienta y plaza en 3D (three.js)
 js/modelos3d.js       carga de modelos GLB, animación de reses y aficionados
+js/campo3d.js         suelo, hierba, monte, edificios de la finca y perros
 js/vendor/            GLTFLoader y SkeletonUtils de three.js r128
 modelos/              reses, pelos, finca, placita, plazas y aficionados (GLB)
 img/                  fotografías y retratos
